@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 
-import { guardSubmission, trim } from '@/utilities/submissionGuard'
+import { describeError, guardSubmission, trim } from '@/utilities/submissionGuard'
 import { notifySubmission } from '@/utilities/notifySubmission'
 
 type ContactPayload = {
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error('Contact submission error:', error)
+    console.error('Contact submission error:', describeError(error))
     return NextResponse.json({ error: 'Failed to submit. Please try again.' }, { status: 500 })
   }
 }

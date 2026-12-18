@@ -9,25 +9,27 @@ import type { Event, GalleryImage, Media, Post, Sponsor } from '@/payload-types'
 
 export const CACHE_TTL_SECONDS = 3600
 
+export const LINKABLE_TAGS = ['pages', 'posts', 'events']
+
 const findCached = <T>(
   key: string[],
-  tag: string,
+  tags: string[],
   args: Parameters<Payload['find']>[0],
 ): Promise<T[]> =>
   unstable_cache(
     async () => {
       const payload = await getPayload({ config: configPromise })
-      const { docs } = await payload.find(args)
+      const { docs } = await payload.find({ ...args, overrideAccess: false })
       return docs as T[]
     },
     key,
-    { tags: [tag], revalidate: CACHE_TTL_SECONDS },
+    { tags, revalidate: CACHE_TTL_SECONDS },
   )()
 
 const published = { _status: { equals: 'published' } }
 
 export const getUpcomingEvents = cache((limit: number = 3) =>
-  findCached<Event>(['upcoming-events', String(limit)], 'events', {
+  findCached<Event>(['upcoming-events', String(limit)], ['events'], {
     collection: 'events',
     where: {
       date: { greater_than_equal: new Date().toISOString() },
@@ -41,7 +43,7 @@ export const getUpcomingEvents = cache((limit: number = 3) =>
 )
 
 export const getPastEvents = cache((limit: number = 20) =>
-  findCached<Event>(['past-events', String(limit)], 'events', {
+  findCached<Event>(['past-events', String(limit)], ['events'], {
     collection: 'events',
     where: {
       date: { less_than: new Date().toISOString() },
@@ -55,7 +57,7 @@ export const getPastEvents = cache((limit: number = 20) =>
 )
 
 export const getLatestPosts = cache((limit: number = 3) =>
-  findCached<Post>(['latest-posts', String(limit)], 'posts', {
+  findCached<Post>(['latest-posts', String(limit)], ['posts'], {
     collection: 'posts',
     where: published,
     sort: '-publishedAt',
@@ -65,7 +67,7 @@ export const getLatestPosts = cache((limit: number = 3) =>
 )
 
 export const getFeaturedSponsors = cache((limit: number = 10, featuredOnly = true) =>
-  findCached<Sponsor>(['featured-sponsors', String(limit), String(featuredOnly)], 'sponsors', {
+  findCached<Sponsor>(['featured-sponsors', String(limit), String(featuredOnly)], ['sponsors'], {
     collection: 'sponsors',
     where: featuredOnly ? { featured: { equals: true } } : {},
     sort: 'sortOrder',
@@ -75,7 +77,7 @@ export const getFeaturedSponsors = cache((limit: number = 10, featuredOnly = tru
 )
 
 export const getGalleryImages = cache((limit: number = 100) =>
-  findCached<GalleryImage>(['gallery-images', String(limit)], 'gallery-images', {
+  findCached<GalleryImage>(['gallery-images', String(limit)], ['gallery-images', 'events'], {
     collection: 'gallery-images',
     sort: 'sortOrder',
     limit,

@@ -1,7 +1,7 @@
 import 'server-only'
 
 import configPromise from '@payload-config'
-import { draftMode } from 'next/headers'
+import { draftMode, headers } from 'next/headers'
 import { getPayload, type DataFromCollectionSlug } from 'payload'
 import { cache } from 'react'
 
@@ -13,16 +13,18 @@ export const queryBySlug = cache(
     slug: string,
     depth?: number,
   ): Promise<DataFromCollectionSlug<T> | null> => {
-    const { isEnabled: draft } = await draftMode()
+    const { isEnabled } = await draftMode()
     const payload = await getPayload({ config: configPromise })
+    const user = isEnabled ? (await payload.auth({ headers: await headers() })).user : null
 
     const { docs } = await payload.find({
       collection,
       depth,
-      draft,
+      draft: Boolean(user),
       limit: 1,
-      overrideAccess: draft,
+      overrideAccess: false,
       pagination: false,
+      user,
       where: { slug: { equals: slug } },
     })
 
