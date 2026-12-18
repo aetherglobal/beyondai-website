@@ -47,9 +47,7 @@ export default async function Post({ params: paramsPromise }: Args) {
       <StructuredData
         data={articleSchema(
           post,
-          (post.populatedAuthors ?? [])
-            .map((a) => a?.name)
-            .filter((n): n is string => Boolean(n)),
+          (post.populatedAuthors ?? []).map((a) => a?.name).filter((n): n is string => Boolean(n)),
         )}
       />
       <ReadingProgressBar />
@@ -79,8 +77,11 @@ export default async function Post({ params: paramsPromise }: Args) {
       </div>
 
       {post.relatedPosts && post.relatedPosts.length > 0 && (
-        <div className="container section-y-sm mt-12 border-t border-border md:mt-16">
-          <RelatedPosts docs={post.relatedPosts.filter((post) => typeof post === 'object')} />
+        <div className="container mt-12 md:mt-16">
+          <RelatedPosts
+            className="border-t border-border pt-12 md:pt-16"
+            docs={post.relatedPosts.filter((post) => typeof post === 'object')}
+          />
         </div>
       )}
     </article>

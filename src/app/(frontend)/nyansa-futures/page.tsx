@@ -39,7 +39,6 @@ import { PhotoMarquee } from '@/components/PhotoMarquee'
 import { PhotoCta } from '@/components/PhotoCta'
 import { eventDateRange } from '@/utilities/formatEventDate'
 
-
 const pick = <T,>(text: string, rules: [RegExp, T][], fallback: T) =>
   rules.find(([re]) => re.test(text))?.[1] ?? fallback
 
@@ -99,19 +98,29 @@ export default async function NyansaFuturesPage() {
     ...(data?.attendUrl
       ? [{ label: 'Register to attend', href: data.attendUrl, variant: 'primary' as const }]
       : []),
-    { label: 'Become a sponsor', href: data?.sponsorUrl || '/become-a-sponsor', variant: 'outline' },
+    {
+      label: 'Become a sponsor',
+      href: data?.sponsorUrl || '/become-a-sponsor',
+      variant: 'outline',
+    },
   ]
 
   const upcoming = await getUpcomingEvents(12)
   const conference = upcoming.find((e) => e.eventType === 'nyansa-futures') ?? null
   const marquee = conference
-    ? ['Nyansa Futures', eventDateRange(conference.date, conference.endDate), conference.location ?? '']
+    ? [
+        'Nyansa Futures',
+        eventDateRange(conference.date, conference.endDate),
+        conference.location ?? '',
+      ]
     : []
 
   const cmsHero = cmsPage?.hero
   const aboutImage = data?.heroImage && typeof data.heroImage !== 'number' ? data.heroImage : null
   const gallery = await getGalleryPhotos(30)
-  const photos = aboutImage ? [aboutImage, ...gallery.filter((m) => m.id !== aboutImage.id)] : gallery
+  const photos = aboutImage
+    ? [aboutImage, ...gallery.filter((m) => m.id !== aboutImage.id)]
+    : gallery
   const mosaic = photos.slice(0, 3)
   const strip = photos.slice(3, 13)
   const formatPhoto = photos[13] ?? photos[1] ?? null
@@ -174,12 +183,21 @@ export default async function NyansaFuturesPage() {
                     i === 2 && 'lg:col-span-3 lg:mt-10',
                   )}
                 >
-                  <div className={cn('media-frame relative', i === 0 ? 'aspect-[16/11]' : 'aspect-[3/4]')}>
+                  <div
+                    className={cn(
+                      'media-frame relative',
+                      i === 0 ? 'aspect-[16/11]' : 'aspect-[3/4]',
+                    )}
+                  >
                     <Media
                       resource={photo}
                       fill
                       imgClassName="object-cover"
-                      size={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
+                      size={
+                        i === 0
+                          ? '(min-width: 1024px) 50vw, 100vw'
+                          : '(min-width: 1024px) 25vw, 50vw'
+                      }
                     />
                   </div>
                 </Reveal>
@@ -194,7 +212,7 @@ export default async function NyansaFuturesPage() {
           <Reveal>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <Eyebrow className="mb-6">Purpose</Eyebrow>
+                <Eyebrow className="mb-5">Purpose</Eyebrow>
                 <h2 className="text-hero text-balance">
                   Why it <Highlight>matters</Highlight>
                 </h2>
@@ -236,7 +254,7 @@ export default async function NyansaFuturesPage() {
 
       {data?.format && (
         <Section>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
                 <SectionHeader eyebrow="Format" heading="Conference format" />
@@ -286,7 +304,10 @@ export default async function NyansaFuturesPage() {
               return (
                 <Reveal key={i} as="li" delay={(i % 3) * 60}>
                   <div className="group flex h-full min-h-64 flex-col gap-8 border border-border bg-ink-2 p-6 transition-colors duration-300 hover:border-primary md:p-8">
-                    <Icon className="size-9 text-primary transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+                    <Icon
+                      className="size-9 text-primary transition-transform duration-300 group-hover:-translate-y-0.5"
+                      strokeWidth={1.5}
+                    />
                     <div className="mt-auto">
                       <h3 className="text-title text-foreground">{item.theme}</h3>
                       {item.description && (
@@ -305,7 +326,7 @@ export default async function NyansaFuturesPage() {
 
       {data?.expectedOutcomes && data.expectedOutcomes.length > 0 && (
         <Section tone="muted">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
                 <SectionHeader
@@ -339,7 +360,7 @@ export default async function NyansaFuturesPage() {
       {faqItems.length > 0 && (
         <Section>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
               <SectionHeader eyebrow="FAQ" heading="Frequently asked questions" />
             </div>
             <div className="lg:col-span-8">

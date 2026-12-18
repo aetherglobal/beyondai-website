@@ -164,7 +164,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
                         className={cn(
                           'inline-flex h-10 items-center px-4 text-sm font-medium transition-colors duration-200',
                           active
-                            ? 'bg-primary text-primary-foreground'
+                            ? 'text-primary'
                             : 'text-foreground/75 hover:bg-foreground/10 hover:text-foreground',
                         )}
                       >
@@ -180,7 +180,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
                       className={cn(
                         'flex h-10 cursor-pointer list-none items-center gap-2 px-4 text-sm font-medium transition-colors duration-200 [&::-webkit-details-marker]:hidden',
                         involvedIsActive
-                          ? 'text-foreground'
+                          ? 'text-primary'
                           : 'text-foreground/75 hover:bg-foreground/10 hover:text-foreground',
                       )}
                     >
@@ -203,7 +203,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({
                               className={cn(
                                 'flex px-4 py-3 text-sm transition-colors',
                                 isActive(item.href)
-                                  ? 'bg-primary/15 text-foreground'
+                                  ? 'text-primary'
                                   : 'text-foreground/75 hover:bg-foreground/[0.06] hover:text-foreground',
                               )}
                             >

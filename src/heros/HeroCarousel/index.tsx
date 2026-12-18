@@ -31,6 +31,7 @@ export const heroMetaFor = (event: Event | null): HeroMeta | null => {
     href: `/events/${event.slug}`,
     date: `${eventDateRange(event.date, event.endDate)} · ${eventTime(event.date)}`,
     venue: eventVenue(event),
+    startsAt: event.date,
   }
 }
 
@@ -58,7 +59,5 @@ export const HeroCarousel: React.FC<HeroProps> = async (props) => {
 
   if (resolvedSlides.length === 0) return null
 
-  return (
-    <HeroCarouselClient slides={resolvedSlides} meta={heroMetaFor(nextEvent)} />
-  )
+  return <HeroCarouselClient slides={resolvedSlides} meta={heroMetaFor(nextEvent)} />
 }

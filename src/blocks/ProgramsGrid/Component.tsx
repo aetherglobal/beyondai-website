@@ -29,19 +29,15 @@ export const ProgramsGridBlock: React.FC<Props> = ({
       {layout === 'showcase' ? (
         <>
           <div className="grid grid-cols-1 gap-6">
-            <div className="lg:col-span-7">
-              <SectionHeader eyebrow={eyebrow} heading={heading} />
-            </div>
+            <SectionHeader eyebrow={eyebrow} heading={heading} />
             {subheading && (
-              <p className="max-w-[48ch] text-lead text-muted-foreground lg:col-span-5">
-                {subheading}
-              </p>
+              <p className="max-w-[48ch] text-lead text-muted-foreground">{subheading}</p>
             )}
           </div>
           <ul
             tabIndex={0}
             aria-label={heading || 'Programs'}
-            className="scrollbar-hide -mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 scroll-px-4 sm:grid sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-16"
+            className="scrollbar-hide -mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 scroll-px-4 sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-16"
           >
             {items.map((item, i) => {
               const hasImage = item.image && typeof item.image !== 'number'

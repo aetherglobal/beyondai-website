@@ -129,7 +129,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ images, events }) => {
         </div>
       </div>
 
-      <section className="container py-12 md:py-16">
+      <section className="container pt-12 pb-16 md:pt-16 md:pb-24">
         {photos.length > 0 ? (
           <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
             {photos.map((photo, index) => {

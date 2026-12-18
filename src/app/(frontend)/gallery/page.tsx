@@ -36,7 +36,6 @@ export default async function GalleryPage() {
       <Suspense>
         <GalleryGrid images={images} events={events} />
       </Suspense>
-      <div className="pb-16 md:pb-24" />
     </article>
   )
 }

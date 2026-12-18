@@ -154,7 +154,7 @@ export const ArticleEntry: React.FC<{
         {firstCategory?.title}
       </p>
 
-      <Heading className="mt-4 text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] leading-[1.2] break-words text-foreground">
+      <Heading className="mt-4 text-title break-words text-foreground">
         <Link
           href={href}
           className="stretched-link decoration-1 underline-offset-4 outline-none group-hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-offset-2"

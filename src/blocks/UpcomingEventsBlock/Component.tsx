@@ -40,7 +40,7 @@ export const UpcomingEventsBlockComponent: React.FC<Props> = async ({
   return (
     <Section>
       <SectionHeader eyebrow={eyebrow} heading={heading} action={action} />
-      <div className="mt-10 space-y-3 md:mt-14">
+      <div className="mt-12 space-y-3 md:mt-16">
         {!numbered && first && (
           <Reveal>
             <EventFeature event={first} />
