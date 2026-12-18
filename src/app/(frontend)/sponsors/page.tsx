@@ -36,7 +36,7 @@ const PartnerCard: React.FC<{ sponsor: Sponsor; large?: boolean }> = ({ sponsor,
           <span className="text-title text-foreground">{sponsor.name}</span>
         )}
       </div>
-      <div className="flex flex-1 items-start justify-between gap-4 border-t border-border px-5 py-4">
+      <div className="flex flex-1 items-start justify-between gap-3 border-t border-border px-4 py-4 md:gap-4 md:px-5">
         <div className="min-w-0">
           <h3 className="font-sans text-[0.9375rem] font-semibold tracking-normal text-foreground">
             {sponsor.url ? (
@@ -90,7 +90,7 @@ const Tier: React.FC<{
       </Reveal>
       <ul
         className={cn(
-          'mt-10 grid gap-3 md:mt-14',
+          'mt-12 grid gap-3 md:mt-16',
           large
             ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
             : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4',

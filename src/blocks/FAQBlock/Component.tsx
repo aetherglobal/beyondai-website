@@ -15,7 +15,7 @@ export const FAQBlockComponent: React.FC<Props> = ({ eyebrow, heading, items }) 
   return (
     <Section>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:col-span-4 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
           <SectionHeader eyebrow={eyebrow} heading={heading} />
         </div>
         <Reveal className="lg:col-span-8">

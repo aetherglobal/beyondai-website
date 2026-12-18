@@ -11,6 +11,7 @@ import { MediaPlaceholder } from '@/components/MediaPlaceholder'
 import { CtaGroup, type CmsCta } from '@/components/ButtonLink'
 import { Eyebrow } from '@/components/SectionHeader'
 import { Highlight } from '@/components/Highlight'
+import { Countdown } from '@/components/ConferenceHero/Countdown'
 
 const AUTOPLAY_MS = 7000
 
@@ -44,6 +45,7 @@ export type HeroMeta = {
   href: string
   date: string
   venue?: string | null
+  startsAt: string
 }
 
 const HeroSlide: React.FC<{ slide: CarouselSlide; first: boolean; meta?: HeroMeta | null }> = ({
@@ -96,8 +98,8 @@ const HeroSlide: React.FC<{ slide: CarouselSlide; first: boolean; meta?: HeroMet
         </div>
 
         {meta && (
-          <div className="grid grid-cols-1 gap-4 border-t border-border p-6 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end sm:gap-10 sm:p-10 lg:px-14 lg:py-8">
-            <div className="min-w-0">
+          <div className="grid grid-cols-1 gap-4 border-t border-border p-6 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end sm:gap-x-10 sm:gap-y-6 sm:p-10 lg:px-14 lg:py-8 xl:flex">
+            <div className="min-w-0 xl:flex-1">
               <p className="dateline text-foreground/70">{meta.label}</p>
               <Link
                 href={meta.href}
@@ -106,12 +108,15 @@ const HeroSlide: React.FC<{ slide: CarouselSlide; first: boolean; meta?: HeroMet
                 {meta.title}
               </Link>
             </div>
-            <p className="text-[0.9375rem] leading-snug text-foreground sm:text-right">{meta.date}</p>
+            <p className="text-[0.9375rem] leading-snug text-foreground sm:text-right">
+              {meta.date}
+            </p>
             {meta.venue && (
               <p className="text-[0.9375rem] leading-snug text-foreground sm:max-w-56 sm:text-right">
                 {meta.venue}
               </p>
             )}
+            <Countdown target={meta.startsAt} compact className="sm:col-span-full xl:shrink-0" />
           </div>
         )}
       </div>
@@ -212,7 +217,10 @@ export const HeroCarouselClient: React.FC<{ slides: CarouselSlide[]; meta?: Hero
       const track = trackRef.current
       if (!track) return
       const wrapped = (index + slides.length) % slides.length
-      track.scrollTo({ left: wrapped * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' })
+      track.scrollTo({
+        left: wrapped * track.clientWidth,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      })
     },
     [slides.length, reduceMotion],
   )
@@ -271,7 +279,11 @@ export const HeroCarouselClient: React.FC<{ slides: CarouselSlide[]; meta?: Hero
           <div
             key={i}
             {...(hasMultiple
-              ? { role: 'group', 'aria-roledescription': 'slide', 'aria-label': `${i + 1} of ${slides.length}` }
+              ? {
+                  role: 'group',
+                  'aria-roledescription': 'slide',
+                  'aria-label': `${i + 1} of ${slides.length}`,
+                }
               : {})}
             className="w-full shrink-0 snap-start"
           >

@@ -33,7 +33,7 @@ export const SponsorshipTiersBlock: React.FC<Props> = ({
     <Section tone={toneFromBackground(background)}>
       <SectionHeader eyebrow={eyebrow} heading={heading} subheading={subheading} />
 
-      <ul className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+      <ul className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-16 xl:grid-cols-4">
         {tiers.map((tier, i) => {
           const featured = Boolean(tier.highlighted)
           const { prefix, value } = splitAmount(tier.amount)
@@ -49,7 +49,7 @@ export const SponsorshipTiersBlock: React.FC<Props> = ({
                 {featured && (
                   <p className="dateline bg-primary px-4 py-2 text-primary-foreground">Flagship</p>
                 )}
-                <div className="flex flex-1 flex-col p-7 md:p-8">
+                <div className="flex flex-1 flex-col p-6 md:p-8">
                   <h3 className="text-title text-foreground">{tier.name}</h3>
 
                   {(prefix || value) && (
@@ -97,9 +97,14 @@ export const SponsorshipTiersBlock: React.FC<Props> = ({
 
       {footnote && (
         <Reveal delay={100} className="mt-6">
-          <div className="flex flex-col gap-4 bg-background p-7 md:flex-row md:items-center md:justify-between md:p-8">
+          <div className="flex flex-col gap-4 bg-background p-6 md:flex-row md:items-center md:justify-between md:p-8">
             <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{footnote}</p>
-            <ButtonLink href={FORM_HREF} variant="outline" arrow className="shrink-0">
+            <ButtonLink
+              href={FORM_HREF}
+              variant="outline"
+              arrow
+              className="h-auto min-h-11 shrink-0 py-2 text-center whitespace-normal"
+            >
               Need a custom package? Talk to us
             </ButtonLink>
           </div>

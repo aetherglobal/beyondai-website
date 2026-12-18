@@ -17,7 +17,7 @@ export const RelatedPosts: React.FC<RelatedPostsProps> = (props) => {
   const { className, docs, introContent } = props
 
   return (
-    <section aria-labelledby="related-posts-heading" className={clsx('lg:container', className)}>
+    <section aria-labelledby="related-posts-heading" className={clsx(className)}>
       {introContent && <RichText data={introContent} enableGutter={false} />}
 
       <h2 id="related-posts-heading" className="text-section mb-8">

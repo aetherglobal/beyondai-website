@@ -21,7 +21,7 @@ export const EventRow: React.FC<{ event: Event; showThumbnail?: boolean }> = ({
   return (
     <Link
       href={`/events/${event.slug}`}
-      className="group grid grid-cols-1 gap-4 border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/30 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-start sm:gap-8 md:p-7"
+      className="group grid grid-cols-1 gap-4 border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/30 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-start sm:gap-8 md:p-6"
     >
       <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-3">
         <span className="dateline inline-flex h-6 items-center bg-foreground px-2 text-background">
@@ -42,7 +42,9 @@ export const EventRow: React.FC<{ event: Event; showThumbnail?: boolean }> = ({
         <h3 className="text-[clamp(1.25rem,1.05rem+0.9vw,1.75rem)] leading-[1.15] text-balance break-words text-foreground">
           {event.title}
         </h3>
-        {venue && <p className="mt-2 text-[0.9375rem] break-words text-muted-foreground">{venue}</p>}
+        {venue && (
+          <p className="mt-2 text-[0.9375rem] break-words text-muted-foreground">{venue}</p>
+        )}
       </div>
 
       <div className="hidden items-center gap-6 sm:flex">

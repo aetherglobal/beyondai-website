@@ -218,15 +218,8 @@
     padding-inline: 1rem;
   }
 
-  @variant sm {
-    .container {
-      max-width: var(--breakpoint-sm);
-    }
-  }
-
   @variant md {
     .container {
-      max-width: var(--breakpoint-md);
       padding-inline: 2rem;
     }
   }

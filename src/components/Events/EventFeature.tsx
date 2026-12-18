@@ -4,6 +4,7 @@ import { CalendarDays, Clock, MapPin } from '@/components/Icon'
 
 import type { Event } from '@/payload-types'
 import { ButtonLink } from '@/components/ButtonLink'
+import { Countdown } from '@/components/ConferenceHero/Countdown'
 import { Media } from '@/components/Media'
 import { MediaPlaceholder } from '@/components/MediaPlaceholder'
 import { eventDateParts, eventDateRange } from '@/utilities/formatEventDate'
@@ -43,7 +44,10 @@ export const EventFeature: React.FC<{ event: Event; headingLevel?: 'h2' | 'h3' }
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-gradient-to-b from-[oklch(14%_0.02_260/0.75)] to-transparent"
         />
-        <div aria-hidden="true" className="absolute top-3 left-4 flex items-start gap-2 md:top-4 md:left-6">
+        <div
+          aria-hidden="true"
+          className="absolute top-3 left-4 flex items-start gap-2 md:top-4 md:left-6"
+        >
           <span className="font-heading text-[4.5rem] leading-[0.9] font-extrabold tracking-[-0.05em] text-transparent tabular-nums [-webkit-text-stroke:1.75px_var(--primary)] md:text-[5.5rem]">
             {day}
           </span>
@@ -84,6 +88,8 @@ export const EventFeature: React.FC<{ event: Event; headingLevel?: 'h2' | 'h3' }
             </div>
           ))}
         </dl>
+
+        {isUpcoming(event) && <Countdown target={date} compact />}
 
         <div className="relative z-10 mt-auto flex flex-col gap-3 sm:flex-row">
           {isUpcoming(event) && lumaEventUrl && (

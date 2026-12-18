@@ -90,9 +90,7 @@ export async function Footer() {
               aria-label={column.heading}
               className="lg:col-span-2"
             >
-              <h3 className="mb-4 font-sans text-xs font-semibold tracking-[0.14em] text-foreground uppercase">
-                {column.heading}
-              </h3>
+              <h3 className="dateline mb-4 text-foreground">{column.heading}</h3>
               <ul className="flex flex-col gap-1">
                 {column.links.map((link) => (
                   <li key={link.href + link.label}>
@@ -111,9 +109,7 @@ export async function Footer() {
 
           {(siteSettings?.contactEmail || siteSettings?.contactPhone || siteSettings?.address) && (
             <div className="col-span-2 md:col-span-2 lg:col-span-4">
-              <h3 className="mb-4 font-sans text-xs font-semibold tracking-[0.14em] text-foreground uppercase">
-                Contact
-              </h3>
+              <h3 className="dateline mb-4 text-foreground">Contact</h3>
               <address className="flex flex-col gap-1 not-italic">
                 {siteSettings?.contactEmail && (
                   <a href={`mailto:${siteSettings.contactEmail}`} className={linkClass}>

@@ -79,12 +79,12 @@ export const StatementSectionBlock: React.FC<Props> = ({
 
     return (
       <Section tone={tone}>
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <Eyebrow className="mb-6">{eyebrow}</Eyebrow>
+            <Eyebrow className="mb-5">{eyebrow}</Eyebrow>
 
             {heading && (
-              <h2 className="text-balance text-[clamp(2.5rem,1.6rem+4vw,5rem)] leading-[1] tracking-tight text-foreground">
+              <h2 className="text-hero text-balance text-foreground">
                 {lines.map((line, i) => (
                   <span key={i} className="block">
                     {line}

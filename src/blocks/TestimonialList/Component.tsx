@@ -27,7 +27,7 @@ export const TestimonialListBlock: React.FC<Props> = ({ eyebrow, heading, items 
 
       <ul
         className={cn(
-          'mt-12 grid grid-cols-1 gap-4 md:mt-16',
+          'mt-12 grid grid-cols-1 gap-3 md:mt-16',
           items.length === 2 || items.length === 4
             ? 'md:grid-cols-2'
             : 'md:grid-cols-2 lg:grid-cols-3',
@@ -35,7 +35,7 @@ export const TestimonialListBlock: React.FC<Props> = ({ eyebrow, heading, items 
       >
         {items.map((item, i) => (
           <Reveal as="li" key={i} delay={i * 80}>
-            <figure className="flex h-full flex-col border border-border bg-card p-7 transition-colors duration-200 hover:border-foreground/30 md:p-10 lg:p-12">
+            <figure className="flex h-full flex-col border border-border bg-card p-6 transition-colors duration-200 hover:border-foreground/30 md:p-10 lg:p-12">
               <span
                 aria-hidden="true"
                 className="font-heading text-[5rem] leading-[0.6] font-bold text-primary"
