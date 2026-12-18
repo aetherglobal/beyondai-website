@@ -59,6 +59,7 @@ export const Media: CollectionConfig = {
           return `${process.env.S3_PUBLIC_URL}/${prefix}${filename}`
         }
       : 'thumbnail',
+    constructorOptions: { limitInputPixels: 100_000_000 },
     focalPoint: true,
     imageSizes: [
       {

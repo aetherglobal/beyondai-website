@@ -9,10 +9,7 @@ export async function notifySubmission(
   const to = process.env.SUBMISSION_NOTIFICATION_EMAIL || 'info@beyondai.africa'
 
   if (!process.env.SMTP_HOST) {
-    payload.logger.warn(
-      { subject },
-      'SMTP_HOST is not set — submission saved but no notification was sent.',
-    )
+    payload.logger.warn('SMTP_HOST is not set — submission saved but no notification was sent.')
     return
   }
 
@@ -27,6 +24,6 @@ export async function notifySubmission(
       'SMTP sendEmail',
     )
   } catch (error) {
-    payload.logger.error({ err: error, subject }, 'Failed to send submission notification')
+    payload.logger.error({ err: error }, 'Failed to send submission notification')
   }
 }

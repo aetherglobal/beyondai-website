@@ -7,6 +7,16 @@ Notable changes to the Beyond AI website. Format follows
 
 ### Security
 
+- Draft content now requires a signed-in CMS user on every read. The preview cookie alone
+  used to be enough, so it kept working after logout or account removal.
+- The header, footer, gallery and CMS redirects no longer expose unpublished pages,
+  articles or events that they link to.
+- `scripts/erase-subject.ts` now erases. The documented command only loaded the file and
+  exited successfully, so **re-run any erasure request handled with it.** It also matches
+  emails regardless of letter case and fails if a record could not be deleted.
+- Newly uploaded JPEG, PNG, WebP and AVIF originals are re-encoded, which strips EXIF data
+  such as GPS position. Existing files, HEIC/HEIF and PDFs are unchanged.
+- Failed submissions and unsent notifications no longer log visitors' personal data.
 - Removed the `/next/seed` endpoint, its seed data and the admin dashboard button that
   triggered it. One click by any logged-in CMS user deleted every page, post, image,
   category, CMS form and form submission on the live site, with no confirmation.
