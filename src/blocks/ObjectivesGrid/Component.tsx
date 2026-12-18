@@ -48,7 +48,7 @@ export const ObjectivesGridBlock: React.FC<Props> = ({ eyebrow, heading, items }
     <Section tone="ink">
       <SectionHeader eyebrow={eyebrow} heading={heading} />
 
-      <ol className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-6">
+      <ol className="mt-12 grid grid-cols-1 gap-3 md:mt-16 md:grid-cols-2 lg:grid-cols-6">
         {items.map((item, i) => {
           const Icon = iconFor(item.title)
           const n = item.number || String(i + 1).padStart(2, '0')

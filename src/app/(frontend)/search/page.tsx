@@ -63,7 +63,7 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
 
   return (
     <div className="pb-16 md:pb-24">
-      <header className="container pt-14 pb-10 md:pt-20 md:pb-12 lg:pt-24">
+      <header className="container pt-16 pb-12 md:pt-24 md:pb-16 lg:pt-28">
         <p className="eyebrow mb-6">Search</p>
         <h1 className="text-hero mb-8 text-foreground md:mb-10">Find an article</h1>
         <Search />
