@@ -66,6 +66,8 @@ Notable changes to the Beyond AI website. Format follows
 
 ### Fixed
 
+- Admin thumbnails load again for images uploaded since the Payload 3.94 upgrade, whose
+  files are stored in a per-upload folder that the thumbnail link left out.
 - `og:image` was `https://beyondai.africahttps//d11rlz...cloudfront.net/...` on every
   page — the site origin was concatenated onto an already-absolute CloudFront URL, so
   every share card on every platform was broken. Added a default share image too.
