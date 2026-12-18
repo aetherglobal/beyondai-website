@@ -75,7 +75,7 @@ Pages have a hero field with variants: `PageHero`, `HeroCarousel`, `FeaturedEven
 
 - `src/access/` — Access control functions (`authenticated`, `anyone`, `authenticatedOrPublished`)
 - `src/hooks/revalidate.ts` — all cache revalidation: `revalidateRoutedDoc` (pages/posts/events: publish, unpublish, slug change, delete), `revalidateOnChange` (unrouted collections), `revalidateGlobal`. New collections/globals with frontend output use these, not hand-rolled hooks
-- `src/utilities/queryBySlug.ts` — the one draft-aware, request-deduped slug lookup for pages/posts/events (`overrideAccess` only in draft mode); `decodeSlug` returns null on malformed encoding
+- `src/utilities/queryBySlug.ts` — the one draft-aware, request-deduped slug lookup for pages/posts/events (drafts need draft mode and a signed-in CMS user; never `overrideAccess`); `decodeSlug` returns null on malformed encoding
 - `src/fields/` — Reusable field configs (`defaultLexical`, `link`, `linkGroup`)
 - `src/components/ui/` — shadcn/ui components
 - `src/utilities/` — Shared utilities (URL helpers, meta generation, etc.)
@@ -138,7 +138,7 @@ Further reading:
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 

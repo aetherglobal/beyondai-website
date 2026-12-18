@@ -41,7 +41,7 @@ import {
 
 const pageRevalidation = revalidateRoutedDoc({
   toPath: (slug) => (slug === 'home' ? '/' : `/${slug}`),
-  tags: ['pages-sitemap'],
+  tags: ['pages', 'pages-sitemap'],
 })
 
 export const Pages: CollectionConfig<'pages'> = {

@@ -2,7 +2,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { unstable_cache } from 'next/cache'
 
-import { CACHE_TTL_SECONDS } from '@/blocks/_data/cached-queries'
+import { CACHE_TTL_SECONDS, LINKABLE_TAGS } from '@/blocks/_data/cached-queries'
 
 export async function getRedirects(depth = 1) {
   const payload = await getPayload({ config: configPromise })
@@ -11,6 +11,7 @@ export async function getRedirects(depth = 1) {
     collection: 'redirects',
     depth,
     limit: 0,
+    overrideAccess: false,
     pagination: false,
   })
 
@@ -19,6 +20,6 @@ export async function getRedirects(depth = 1) {
 
 export const getCachedRedirects = () =>
   unstable_cache(async () => getRedirects(), ['redirects'], {
-    tags: ['redirects'],
+    tags: ['redirects', ...LINKABLE_TAGS],
     revalidate: CACHE_TTL_SECONDS,
   })()

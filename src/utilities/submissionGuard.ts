@@ -95,3 +95,8 @@ export function withTimeout<T>(promise: Promise<T>, ms: number, label: string): 
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
 }
 
+export function describeError(error: unknown): string {
+  if (!(error instanceof Error)) return 'Unknown error'
+  const { code } = (error.cause ?? error) as { code?: unknown }
+  return typeof code === 'string' ? `${error.name} (${code})` : error.name
+}
