@@ -1,3 +1,4 @@
+import { S3 } from '@aws-sdk/client-s3'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
@@ -6,6 +7,7 @@ import { Field, Plugin } from 'payload'
 import { revalidateOnChange } from '@/hooks/revalidate'
 import { normalizeRedirectPath } from '@/utilities/normalizeRedirectPath'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
+import { removeRawUploads } from '@/plugins/removeRawUploads'
 import { searchFields } from '@/search/fieldOverrides'
 import { beforeSyncWithSearch } from '@/search/beforeSync'
 
@@ -24,6 +26,14 @@ const generateURL: GenerateURL<Post | Page | Event> = ({ doc }) => {
 
 const redirectRevalidation = revalidateOnChange({ tags: ['redirects'] })
 
+const s3Config = {
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+  },
+  region: process.env.S3_REGION || '',
+}
+
 export const plugins: Plugin[] = [
   s3Storage({
     enabled: Boolean(process.env.S3_BUCKET),
@@ -36,14 +46,17 @@ export const plugins: Plugin[] = [
       },
     },
     bucket: process.env.S3_BUCKET || '',
-    config: {
-      credentials: {
-        accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
-        secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
-      },
-      region: process.env.S3_REGION || '',
-    },
+    config: s3Config,
   }),
+  ...(process.env.S3_BUCKET
+    ? [
+        removeRawUploads({
+          collection: 'media',
+          deleteObject: (Key) =>
+            new S3(s3Config).deleteObject({ Bucket: process.env.S3_BUCKET, Key }),
+        }),
+      ]
+    : []),
   redirectsPlugin({
     collections: ['pages', 'posts', 'events'],
     overrides: {

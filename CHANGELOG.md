@@ -16,6 +16,8 @@ Notable changes to the Beyond AI website. Format follows
   emails regardless of letter case and fails if a record could not be deleted.
 - Newly uploaded JPEG, PNG, WebP and AVIF originals are re-encoded, which strips EXIF data
   such as GPS position. Existing files, HEIC/HEIF and PDFs are unchanged.
+- Deleted the raw browser upload once its re-encoded copy is saved under another name, for
+  example `photo.jpeg` saved as `photo.jpg`. The raw file used to stay public with its EXIF.
 - Failed submissions and unsent notifications no longer log visitors' personal data.
 - Removed the `/next/seed` endpoint, its seed data and the admin dashboard button that
   triggered it. One click by any logged-in CMS user deleted every page, post, image,
