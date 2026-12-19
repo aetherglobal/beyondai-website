@@ -17,6 +17,7 @@ const dirname = path.dirname(filename)
 export const Media: CollectionConfig = {
   slug: 'media',
   folders: true,
+  forceSelect: { _objectKey: true },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -55,8 +56,9 @@ export const Media: CollectionConfig = {
           const sizes = doc?.sizes as { thumbnail?: { filename?: string | null } } | undefined
           const filename = sizes?.thumbnail?.filename ?? (doc?.filename as string | null)
           if (!filename) return null
-          const prefix = doc?.prefix ? `${doc.prefix as string}/` : ''
-          return `${process.env.S3_PUBLIC_URL}/${prefix}${filename}`
+          return [process.env.S3_PUBLIC_URL, doc?.prefix, doc?._objectKey, filename]
+            .filter(Boolean)
+            .join('/')
         }
       : 'thumbnail',
     constructorOptions: { limitInputPixels: 100_000_000 },
