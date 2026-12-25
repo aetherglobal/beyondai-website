@@ -18,8 +18,39 @@ env:
   BUN_VERSION: 1.4.2
 
 jobs:
+  # A merge usually lands the exact files its pull request just passed with. Any doubt or error here runs the full checks.
+  verified:
+    name: Already tested in the pull request
+    if: github.event_name == 'push'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      skip: ${{ steps.compare.outputs.skip }}
+    steps:
+      - id: compare
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: ci.yml
+        run: |
+          tree() { gh api "repos/$GITHUB_REPOSITORY/git/commits/$1" -q .tree.sha; }
+          pushed=$(tree "$GITHUB_SHA")
+          for head in $(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" -q '.[] | select(.merged_at) | .head.sha'); do
+            passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW/runs?event=pull_request&status=success&head_sha=$head" -q .total_count)
+            if [ "$(tree "$head")" = "$pushed" ] && [ "$passed" -gt 0 ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
+
   lint:
     name: Lint
+    needs: verified
+    if: ${{ !cancelled() && needs.verified.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,6 +64,8 @@ jobs:
 
   typecheck:
     name: Typecheck
+    needs: verified
+    if: ${{ !cancelled() && needs.verified.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -72,6 +105,8 @@ jobs:
 
   test:
     name: Build & Test
+    needs: verified
+    if: ${{ !cancelled() && needs.verified.outputs.skip != 'true' }}
     runs-on: ubuntu-24.04
     services:
       postgres:
